@@ -4,11 +4,27 @@ import typescriptLogo from './assets/typescript.svg'
 import viteLogo from './assets/vite.svg'
 import get_data from './read_excel';
 
+function custom_sort(a:any,b:any):number
+{
+  const category_comparison=b["Category"].localeCompare(a["Category"]);
+  if(category_comparison!=0)
+  {
+    return category_comparison;
+  }
+
+  const subcategory_comparison=a["Subcategory"].localeCompare(b["Subcategory"]);
+  if(subcategory_comparison!=0)
+  {
+    return subcategory_comparison;
+  }
+ 
+  return a["Skill"].localeCompare(b["Skill"]);
+}
 async function setup()
 {
   skill_arr=await get_data("src/results/Analyzed Skills Stable.xlsx","Results");
   console.log(skill_arr);
-  skill_arr=skill_arr.sort((a,b)=>b["Category"].localeCompare(a["Category"]) || a["Subcategory"].localeCompare(b["Category"]));
+  skill_arr=skill_arr.sort((a,b)=>custom_sort(a,b));
   console.log(skill_arr);
 
   let new_accordion_holder=null;
