@@ -5,12 +5,34 @@
 body
 {
   background-image: url("src/assets/technology-vector-seamless-pattern-geometric-striped-ornament-monochrome-linear-background-illustration.png");
-  background-color: black;
+  background-color: hsl(195, 83%, 16%);
 }
 main
 {
-  background-color: blueviolet;
+  background-color: hsl(195, 83%, 38%);
   max-width: 800px;
   padding:10px;
   margin: auto;
+}
+.accordion
+{
+  margin-bottom: 15px;
+}
+.computer_science_skill
+{
+  background-color: hsl(164, 95%, 43%)
+}
+.it_skill
+{
+  background-color: hsl(42, 100%, 70%);
+}
+.accordion_list
+{
+  padding: 10px;
+  margin-bottom: 30px;
+}
+.new_accordion_holder
+{
+  padding: 10px;
+  margin-bottom: 20px;
 }

@@ -8,19 +8,45 @@ async function setup()
 {
   skill_arr=await get_data("src/results/Analyzed Skills Stable.xlsx","Results");
   console.log(skill_arr);
+  skill_arr=skill_arr.sort((a,b)=>b["Category"].localeCompare(a["Category"]) || a["Subcategory"].localeCompare(b["Category"]));
+  console.log(skill_arr);
+
+  let new_accordion_holder=null;
+  let new_accordion=null;
+  let last_subcategory="";
+
   for(let skill of skill_arr)
   {
+    if(skill.Subcategory!=last_subcategory)
+    {
+      new_accordion_holder=document.createElement("div");
+      new_accordion_holder.classList.add("new_accordion_holder","rounded");
+
+      let h3=document.createElement("h3");
+      new_accordion_holder.appendChild(h3);
+      h3.innerHTML=skill.Subcategory;
+
+      new_accordion=document.createElement("div");
+      new_accordion_holder.appendChild(new_accordion);
+      new_accordion.classList.add("accordion");
+
+      if(skill.Category=="IT")
+      {
+        document.getElementById("it_skills")?.appendChild(new_accordion_holder);
+        new_accordion_holder.classList.add("it_skill");
+      }
+      else
+      {
+        document.getElementById("computer_science_skills")?.appendChild(new_accordion_holder);
+        new_accordion_holder.classList.add("computer_science_skill");
+      }
+
+      last_subcategory=skill.Subcategory;
+    }
     //Create details accordion item
     let skill_details=document.createElement("details");
-    if(skill.Category=="IT")
-    {
-      document.getElementById("it_skills")?.appendChild(skill_details);
-    }
-    else
-    {
-      document.getElementById("computer_science_skills")?.appendChild(skill_details);
-    }
     skill_details.classList.add("accordion-item");
+    new_accordion?.appendChild(skill_details);
 
     //Create summary accordion header
     let skill_header=document.createElement("summary");
@@ -45,10 +71,10 @@ async function setup()
     explanation_p.innerHTML=skill.Long_Explanation;
 
     //Create paragraph saying there are jobs
-    let jobs_using_skill_p=document.createElement("p");
-    skill_body.appendChild(jobs_using_skill_p);
-    jobs_using_skill_p.innerHTML=`
-    Jobs using ${skill.Skill}<br>`
+    let jobs_using_skill_h4=document.createElement("h4");
+    skill_body.appendChild(jobs_using_skill_h4);
+    jobs_using_skill_h4.innerHTML=`
+    Jobs using ${skill.Skill}`;
 
     //Create an unordered list that contains each job that uses skill
     let jobs=skill.Jobs.split(",");
